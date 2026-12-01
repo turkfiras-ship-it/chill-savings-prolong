@@ -1,0 +1,15 @@
+DROP POLICY IF EXISTS "Signed-in read eyedro_readings" ON public.eyedro_readings;
+CREATE POLICY "Public can read readings" ON public.eyedro_readings FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Signed-in read locked_factors" ON public.locked_factors;
+CREATE POLICY "public read locked_factors" ON public.locked_factors FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Signed-in read sceco_monthly_bills" ON public.sceco_monthly_bills;
+CREATE POLICY "public read sceco_monthly_bills" ON public.sceco_monthly_bills FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Signed-in read daily_unit_readings" ON public.daily_unit_readings;
+CREATE POLICY "public read daily_unit_readings" ON public.daily_unit_readings FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Signed-in read unit_alerts" ON public.unit_alerts;
+CREATE POLICY "public read unit_alerts" ON public.unit_alerts FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Signed-in read page_layouts" ON public.page_layouts;
+DROP POLICY IF EXISTS "Admins write page_layouts" ON public.page_layouts;
+CREATE POLICY "Allow public access to page layouts" ON public.page_layouts FOR ALL USING (true) WITH CHECK (true);
+GRANT SELECT ON public.eyedro_readings, public.locked_factors, public.sceco_monthly_bills, public.daily_unit_readings, public.unit_alerts TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.page_layouts TO anon;

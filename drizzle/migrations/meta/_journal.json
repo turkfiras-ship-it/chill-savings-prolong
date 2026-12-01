@@ -15,6 +15,13 @@
       "when": 1796132477373,
       "tag": "0001_admin_role_for_owner",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796132606992,
+      "tag": "0002_reopen_public_access",
+      "breakpoints": true
     }
   ]
 }
