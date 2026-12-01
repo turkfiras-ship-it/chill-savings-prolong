@@ -29,13 +29,22 @@ export default function MonitoringPage() {
 
   const load = useCallback(async () => {
     setLoading(true);
-    const { data, error } = await supabase
-      .from("daily_unit_readings")
-      .select("reading_date,unit,kwh,status")
-      .gte("reading_date", DAILY_START)
-      .order("reading_date", { ascending: true });
-    if (error) console.error(error);
-    setRows((data ?? []).map((r: any) => ({ ...r, unit: fromSheetUnit(r.unit) })));
+    // Page through results: the backend returns at most 1000 rows per request.
+    const PAGE = 1000;
+    const data: any[] = [];
+    for (let from = 0; ; from += PAGE) {
+      const { data: page, error } = await supabase
+        .from("daily_unit_readings")
+        .select("reading_date,unit,kwh,status")
+        .gte("reading_date", DAILY_START)
+        .order("reading_date", { ascending: true })
+        .order("unit", { ascending: true })
+        .range(from, from + PAGE - 1);
+      if (error) { console.error(error); break; }
+      data.push(...(page ?? []));
+      if (!page || page.length < PAGE) break;
+    }
+    setRows(data.map((r: any) => ({ ...r, unit: fromSheetUnit(r.unit) })));
     setLoading(false);
   }, []);
 
