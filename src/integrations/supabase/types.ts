@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.1"
   }
   public: {
     Tables: {
@@ -32,6 +32,7 @@ export type Database = {
           unit: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cdd?: number | null
           condition?: string | null
@@ -79,6 +80,7 @@ export type Database = {
           source: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cdd?: number | null
           created_at?: string
@@ -113,6 +115,7 @@ export type Database = {
           solar_rad_mj: number | null
           source: string
         }
+        ComputedFields: never
         Insert: {
           cdd?: number | null
           created_at?: string
@@ -149,6 +152,7 @@ export type Database = {
           ts: string
           voltage: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_a?: number | null
@@ -187,6 +191,7 @@ export type Database = {
           source: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           baseline_avg_c?: number | null
           baseline_days?: number | null
@@ -219,16 +224,17 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          layout_json: Json
+          layout_json: NonNullable<Json>
           name: string
           published_at: string | null
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          layout_json?: Json
+          layout_json?: NonNullable<Json>
           name?: string
           published_at?: string | null
           status?: string
@@ -237,7 +243,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
-          layout_json?: Json
+          layout_json?: NonNullable<Json>
           name?: string
           published_at?: string | null
           status?: string
@@ -257,6 +263,7 @@ export type Database = {
           vat: number | null
           year: number
         }
+        ComputedFields: never
         Insert: {
           base_cost?: number | null
           bill_sar?: number | null
@@ -291,6 +298,7 @@ export type Database = {
           ts: string
           unit: string | null
         }
+        ComputedFields: never
         Insert: {
           action?: string | null
           created_at?: string
