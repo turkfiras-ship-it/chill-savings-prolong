@@ -38,6 +38,8 @@ import EnergyCopilotPage from "@/pages/platform/EnergyCopilotPage";
 import CoolingGenomePage from "@/pages/platform/CoolingGenomePage";
 import RadarDetectionPage from "@/pages/platform/RadarDetectionPage";
 import NotFound from "@/pages/NotFound";
+import AuthPage from "@/pages/AuthPage";
+import { RequireAuth } from "@/components/auth/RequireAuth";
 
 const queryClient = new QueryClient();
 
@@ -48,6 +50,8 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
+          <Route path="/auth" element={<AuthPage />} />
+          <Route element={<RequireAuth />}>
           <Route element={<PlatformLayout />}>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/monitoring" element={<MonitoringPage />} />
@@ -82,6 +86,7 @@ const App = () => (
             <Route path="/energy-copilot" element={<EnergyCopilotPage />} />
             <Route path="/cooling-genome" element={<CoolingGenomePage />} />
             <Route path="/radar-detection" element={<RadarDetectionPage />} />
+          </Route>
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>

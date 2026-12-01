@@ -1,0 +1,16 @@
+DROP POLICY IF EXISTS "Public can read readings" ON public.eyedro_readings;
+CREATE POLICY "Signed-in read eyedro_readings" ON public.eyedro_readings FOR SELECT TO authenticated USING (auth.uid() IS NOT NULL);
+DROP POLICY IF EXISTS "public read locked_factors" ON public.locked_factors;
+CREATE POLICY "Signed-in read locked_factors" ON public.locked_factors FOR SELECT TO authenticated USING (auth.uid() IS NOT NULL);
+DROP POLICY IF EXISTS "public read sceco_monthly_bills" ON public.sceco_monthly_bills;
+CREATE POLICY "Signed-in read sceco_monthly_bills" ON public.sceco_monthly_bills FOR SELECT TO authenticated USING (auth.uid() IS NOT NULL);
+DROP POLICY IF EXISTS "public read daily_unit_readings" ON public.daily_unit_readings;
+CREATE POLICY "Signed-in read daily_unit_readings" ON public.daily_unit_readings FOR SELECT TO authenticated USING (auth.uid() IS NOT NULL);
+DROP POLICY IF EXISTS "public read unit_alerts" ON public.unit_alerts;
+CREATE POLICY "Signed-in read unit_alerts" ON public.unit_alerts FOR SELECT TO authenticated USING (auth.uid() IS NOT NULL);
+DROP POLICY IF EXISTS "Allow public access to page layouts" ON public.page_layouts;
+CREATE POLICY "Signed-in manage page_layouts" ON public.page_layouts FOR ALL TO authenticated USING (auth.uid() IS NOT NULL) WITH CHECK (auth.uid() IS NOT NULL);
+GRANT SELECT ON public.eyedro_readings, public.locked_factors, public.sceco_monthly_bills, public.daily_unit_readings, public.unit_alerts TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.page_layouts TO authenticated;
+GRANT ALL ON public.eyedro_readings, public.locked_factors, public.sceco_monthly_bills, public.daily_unit_readings, public.unit_alerts, public.page_layouts TO service_role;
+REVOKE ALL ON public.eyedro_readings, public.locked_factors, public.sceco_monthly_bills, public.daily_unit_readings, public.unit_alerts, public.page_layouts FROM anon;
